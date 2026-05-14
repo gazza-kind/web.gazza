@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB 2026 | SMP Muhammadiyah 2 Yogyakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #ffffff; }
+        .font-heading { font-family: 'Bricolage Grotesque', sans-serif; }
+        
+        .step-number {
+            width: 40px; height: 40px;
+            display: flex; items-center; justify-content: center;
+            border-radius: 12px;
+            font-weight: 800;
+            background: #f0fdf4; color: #008947;
+            border: 1px solid #dcfce7;
+        }
+        .active-step { background: #008947; color: white; box-shadow: 0 10px 20px rgba(0, 137, 71, 0.2); }
+    </style>
+</head>
+<body x-data="{ step: 1 }">
+
+    <header class="relative bg-slate-900 pt-32 pb-24 px-8 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-[#008947] opacity-10 blur-[120px] rounded-full translate-x-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <a href="modern.html" class="inline-flex items-center gap-2 text-emerald-400 text-xs font-bold tracking-widest uppercase mb-8 hover:text-white transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+            </a>
+            <h1 class="font-heading text-5xl md:text-8xl text-white leading-none mb-6">
+                MULAI MASA <br> DEPANMU <span class="text-[#ffcb05]">DI SINI.</span>
+            </h1>
+            <p class="text-slate-400 max-w-xl text-lg mb-10">
+                Penerimaan Peserta Didik Baru (PPDB) SMP Muhammadiyah 2 Yogyakarta Tahun Ajaran 2026/2027 telah dibuka. Pilih jalurmu dan jadilah bagian dari keluarga Muchild.
+            </p>
+            
+            <div class="flex flex-wrap gap-6">
+                <div class="flex items-center gap-4 bg-white/5 border border-white/10 p-4 rounded-2xl backdrop-blur-md">
+                    <div class="p-3 bg-emerald-500/20 rounded-xl text-emerald-400"><i data-lucide="calendar"></i></div>
+                    <div>
+                        <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Gelombang 1</p>
+                        <p class="text-white font-bold italic">Oktober - Desember 2025</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 bg-white/5 border border-white/10 p-4 rounded-2xl backdrop-blur-md opacity-50">
+                    <div class="p-3 bg-gray-500/20 rounded-xl text-gray-400"><i data-lucide="lock"></i></div>
+                    <div>
+                        <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Gelombang 2</p>
+                        <p class="text-white font-bold italic">Januari - Maret 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-8 py-24 grid lg:grid-cols-12 gap-20">
+        
+        <div class="lg:col-span-4 space-y-12">
+            <div>
+                <h3 class="text-2xl font-black mb-8 tracking-tighter uppercase">Alur Pendaftaran</h3>
+                <div class="space-y-8 relative">
+                    <div class="absolute left-[19px] top-0 w-[2px] h-full bg-gray-100 -z-10"></div>
+                    
+                    <div class="flex gap-6 items-start bg-white">
+                        <div class="step-number" :class="step >= 1 ? 'active-step' : ''">1</div>
+                        <div>
+                            <h5 class="font-bold text-sm">Registrasi Online</h5>
+                            <p class="text-xs text-gray-400 mt-1">Isi formulir pada portal PPDB Muchild.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start bg-white">
+                        <div class="step-number" :class="step >= 2 ? 'active-step' : ''">2</div>
+                        <div>
+                            <h5 class="font-bold text-sm">Verifikasi Dokumen</h5>
+                            <p class="text-xs text-gray-400 mt-1">Unggah KK, Akta Kelahiran, dan SKHU.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 items-start bg-white">
+                        <div class="step-number" :class="step >= 3 ? 'active-step' : ''">3</div>
+                        <div>
+                            <h5 class="font-bold text-sm">Observasi & Wawancara</h5>
+                            <p class="text-xs text-gray-400 mt-1">Pemetaan minat bakat dan karakter siswa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 bg-emerald-50 rounded-[2rem] border border-emerald-100">
+                <i data-lucide="help-circle" class="text-[#008947] mb-4"></i>
+                <h4 class="font-bold mb-2">Butuh Bantuan?</h4>
+                <p class="text-xs text-gray-500 mb-6">Tim admin kami siap membantu proses pendaftaran Anda via WhatsApp.</p>
+                <button class="w-full py-3 bg-[#008947] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> HUBUNGI ADMIN
+                </button>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8">
+            <h3 class="text-3xl font-black mb-10 tracking-tighter italic">PILIH JALUR MASUK</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-10 border border-gray-100 rounded-[2.5rem] hover:border-[#008947] hover:shadow-2xl hover:shadow-emerald-500/10 transition-all group">
+                    <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#008947] transition">
+                        <i data-lucide="award" class="text-[#008947] group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 uppercase">Jalur Prestasi</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">Khusus bagi siswa dengan prestasi akademik atau non-akademik minimal tingkat kabupaten.</p>
+                    <button class="text-sm font-black text-[#008947] flex items-center gap-2 group-hover:translate-x-2 transition-all">DAFTAR JALUR INI <i data-lucide="chevron-right"></i></button>
+                </div>
+
+                <div class="p-10 border border-gray-100 rounded-[2.5rem] hover:border-[#008947] hover:shadow-2xl hover:shadow-emerald-500/10 transition-all group">
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#008947] transition">
+                        <i data-lucide="user-check" class="text-blue-500 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 uppercase">Jalur Reguler</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">Terbuka untuk seluruh lulusan SD/MI yang ingin mendapatkan pendidikan terbaik.</p>
+                    <button class="text-sm font-black text-[#008947] flex items-center gap-2 group-hover:translate-x-2 transition-all">DAFTAR JALUR INI <i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="mt-20">
+                <h4 class="font-bold uppercase tracking-widest text-xs text-gray-400 mb-8">Informasi Penting</h4>
+                <div class="space-y-4">
+                    <details class="group p-6 bg-gray-50 rounded-2xl cursor-pointer">
+                        <summary class="flex justify-between items-center font-bold text-sm">
+                            Syarat Administrasi Apa Saja?
+                            <i data-lucide="plus" class="w-4 h-4 group-open:rotate-45 transition"></i>
+                        </summary>
+                        <p class="mt-4 text-xs text-gray-500 leading-relaxed">
+                            1. Fotokopi KK & Akta Kelahiran<br>
+                            2. Pas Foto 3x4 (2 lembar)<br>
+                            3. Fotokopi Rapor kelas 4-6<br>
+                            4. Surat keterangan sehat.
+                        </p>
+                    </details>
+                    <details class="group p-6 bg-gray-50 rounded-2xl cursor-pointer">
+                        <summary class="flex justify-between items-center font-bold text-sm">
+                            Apakah Ada Tes Masuk?
+                            <i data-lucide="plus" class="w-4 h-4 group-open:rotate-45 transition"></i>
+                        </summary>
+                        <p class="mt-4 text-xs text-gray-500 leading-relaxed">
+                            Kami menggunakan sistem pemetaan potensi siswa melalui tes diagnostik dan wawancara karakter untuk membantu penempatan kelas yang tepat.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-50 py-10 text-center border-t border-gray-100">
+        <p class="text-[10px] font-bold text-gray-400 tracking-[0.4em] uppercase">M2 ADMISSION SYSTEM v2.0</p>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademik | SMP Muhammadiyah 2 Yogyakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #ffffff; color: #1a1a1a; }
+        
+        .tab-active { color: #008947; border-bottom: 3px solid #008947; }
+        .gradient-border {
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(to right, #008947, #ffcb05) border-box;
+            border: 2px solid transparent;
+        }
+    </style>
+</head>
+<body x-data="{ openFaq: 1, tab: 'kurikulum' }">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-8 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="modern.html" class="flex items-center gap-2 font-bold text-[#008947]">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i> AKADEMIK MUCHILD
+            </a>
+            <div class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Tahun Ajaran 2026/2027</div>
+        </div>
+    </nav>
+
+    <header class="bg-gray-50 py-20 px-8 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6">Pusat <span class="text-[#008947]">Pembelajaran.</span></h1>
+            <p class="text-gray-500 max-w-2xl text-lg">Eksosistem akademik yang mengintegrasikan kurikulum nasional, nilai Ismuba, dan keahlian teknologi abad 21.</p>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-8 py-16">
+        <div class="flex gap-10 border-b border-gray-100 mb-12 overflow-x-auto whitespace-nowrap">
+            <button @click="tab = 'kurikulum'" :class="tab === 'kurikulum' ? 'tab-active' : 'text-gray-400'" class="pb-4 font-bold text-sm uppercase tracking-widest transition-all">Struktur Kurikulum</button>
+            <button @click="tab = 'fasilitas'" :class="tab === 'fasilitas' ? 'tab-active' : 'text-gray-400'" class="pb-4 font-bold text-sm uppercase tracking-widest transition-all">Fasilitas Belajar</button>
+            <button @click="tab = 'kalender'" :class="tab === 'kalender' ? 'tab-active' : 'text-gray-400'" class="pb-4 font-bold text-sm uppercase tracking-widest transition-all">Kalender Akademik</button>
+        </div>
+
+        <div x-show="tab === 'kurikulum'" x-transition class="grid md:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <div class="p-8 gradient-border rounded-3xl">
+                    <h3 class="text-2xl font-bold mb-4">Kurikulum Merdeka+</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed mb-6">Kami menerapkan Kurikulum Merdeka yang diperkaya dengan muatan lokal unggulan untuk membentuk profil pelajar Pancasila yang berkemajuan.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-sm font-semibold"><i data-lucide="check-circle" class="w-4 h-4 text-[#008947]"></i> Penguatan Ismuba (Al-Islam, Kemuhammadiyahan, Bhs Arab)</li>
+                        <li class="flex items-center gap-3 text-sm font-semibold"><i data-lucide="check-circle" class="w-4 h-4 text-[#008947]"></i> English Focus Program</li>
+                        <li class="flex items-center gap-3 text-sm font-semibold"><i data-lucide="check-circle" class="w-4 h-4 text-[#008947]"></i> Digital Literacy & AI Exploration</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-slate-900 text-white p-6 rounded-3xl flex flex-col justify-between">
+                    <i data-lucide="book-open" class="text-emerald-400 mb-10"></i>
+                    <span class="text-xs font-bold opacity-60 uppercase">Total Mapel</span>
+                    <span class="text-4xl font-black">15+</span>
+                </div>
+                <div class="bg-emerald-50 p-6 rounded-3xl flex flex-col justify-between border border-emerald-100">
+                    <i data-lucide="users" class="text-[#008947] mb-10"></i>
+                    <span class="text-xs font-bold text-[#008947] opacity-60 uppercase">Rasio Kelas</span>
+                    <span class="text-4xl font-black text-[#008947]">1:28</span>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="tab === 'fasilitas'" x-transition class="grid md:grid-cols-3 gap-6">
+            <template x-for="item in [
+                {title: 'Smart Classroom', desc: 'Kelas dengan panel interaktif & AC', icon: 'monitor'},
+                {title: 'Laboratorium AI', desc: 'Ruang riset teknologi & koding', icon: 'cpu'},
+                {title: 'Perpustakaan Digital', desc: 'Akses ribuan e-book & jurnal', icon: 'library'},
+                {title: 'Masjid Muchild', desc: 'Pusat kegiatan spiritual siswa', icon: 'shrub'},
+                {title: 'Sport Center', desc: 'Fasilitas olahraga indoor & outdoor', icon: 'target'},
+                {title: 'Studio Musik', desc: 'Pengembangan minat bakat seni', icon: 'music'}
+            ]">
+                <div class="group p-8 border border-gray-100 rounded-[2rem] hover:bg-emerald-600 transition-all duration-500 cursor-pointer">
+                    <div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-white/20">
+                        <i :data-lucide="item.icon" class="text-[#008947] group-hover:text-white"></i>
+                    </div>
+                    <h4 class="font-bold mb-2 group-hover:text-white" x-text="item.title"></h4>
+                    <p class="text-xs text-gray-400 group-hover:text-emerald-100" x-text="item.desc"></p>
+                </div>
+            </template>
+        </div>
+
+        <div x-show="tab === 'kalender'" x-transition class="max-w-3xl mx-auto">
+            <div class="space-y-4">
+                <template x-for="(event, i) in [
+                    {date: '15 Juli', title: 'Awal Tahun Pelajaran 2026', type: 'Akademik'},
+                    {date: '17 Agustus', title: 'Upacara HUT RI & Lomba', type: 'Event'},
+                    {date: '20 September', title: 'Penilaian Tengah Semester', type: 'Ujian'},
+                    {date: '10 Oktober', title: 'Muchild AI Expo', type: 'Innovation'}
+                ]">
+                    <div class="flex items-center gap-6 p-6 border-b border-gray-50">
+                        <div class="text-center min-w-[60px]">
+                            <span class="block text-xl font-black text-[#008947]" x-text="event.date.split(' ')[0]"></span>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase" x-text="event.date.split(' ')[1]"></span>
+                        </div>
+                        <div class="flex-grow">
+                            <h5 class="font-bold text-sm" x-text="event.title"></h5>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 font-bold uppercase" x-text="event.type"></span>
+                        </div>
+                        <i data-lucide="chevron-right" class="text-gray-300 w-4 h-4"></i>
+                    </div>
+                </template>
+            </div>
+            <button class="w-full mt-10 py-4 border-2 border-dashed border-gray-200 rounded-2xl text-gray-400 font-bold text-sm hover:border-[#008947] hover:text-[#008947] transition">Unduh PDF Kalender Lengkap</button>
+        </div>
+    </section>
+
+    <section class="bg-emerald-900 py-20 px-8 text-white text-center">
+        <h3 class="text-2xl font-bold mb-10">Unggul Dalam Literasi & Teknologi</h3>
+        <div class="flex flex-wrap justify-center gap-20">
+            <div>
+                <span class="text-5xl font-black block mb-2">98%</span>
+                <p class="text-[10px] font-bold tracking-widest opacity-60 uppercase">Kelulusan Tepat Waktu</p>
+            </div>
+            <div>
+                <span class="text-5xl font-black block mb-2">120+</span>
+                <p class="text-[10px] font-bold tracking-widest opacity-60 uppercase">Prestasi Akademik/Tahun</p>
+            </div>
+        </div>
+    </section>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

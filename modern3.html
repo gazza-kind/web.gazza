@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Muchild | SMP Muhammadiyah 2 Yogyakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;500;800&family=Inter:wght@400;600&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background: #ffffff; color: #1a1a1a; scroll-behavior: smooth; }
+        .font-heading { font-family: 'Bricolage Grotesque', sans-serif; }
+        
+        .sticky-header {
+            position: sticky;
+            top: 100px;
+        }
+
+        .image-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .line-growth {
+            height: 2px;
+            background: #008947;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+        
+        .card-profile:hover .line-growth { width: 100%; }
+    </style>
+</head>
+<body x-data="{ activeTab: 'sejarah' }">
+
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-10 py-5 flex justify-between items-center">
+        <a href="modern.html" class="flex items-center gap-2 group">
+            <div class="p-2 bg-slate-100 rounded-lg group-hover:bg-[#008947] group-hover:text-white transition">
+                <i data-lucide="home" class="w-4 h-4"></i>
+            </div>
+            <span class="font-bold text-xs uppercase tracking-[0.2em]">Menu Utama</span>
+        </a>
+        <div class="flex gap-4">
+            <a href="jelajahi.html" class="text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-gray-200 rounded-full hover:bg-gray-50 transition">Discovery Mode</a>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-10 max-w-7xl mx-auto">
+        <h4 class="text-[#008947] font-bold tracking-[0.4em] uppercase text-xs mb-4">Mengenal Lebih Dekat</h4>
+        <h1 class="font-heading text-7xl md:text-9xl leading-[0.8] tracking-tighter mb-12">
+            IDENTITAS <br> <span class="text-gray-200 italic">MUCHILD.</span>
+        </h1>
+        
+        <div class="flex flex-wrap gap-8 border-b border-gray-100 pb-4">
+            <button @click="activeTab = 'sejarah'" :class="activeTab === 'sejarah' ? 'text-[#008947] border-[#008947]' : 'text-gray-400 border-transparent'" class="font-heading text-2xl border-b-2 transition-all pb-2">Sejarah</button>
+            <button @click="activeTab = 'visi'" :class="activeTab === 'visi' ? 'text-[#008947] border-[#008947]' : 'text-gray-400 border-transparent'" class="font-heading text-2xl border-b-2 transition-all pb-2">Visi & Misi</button>
+            <button @click="activeTab = 'struktur'" :class="activeTab === 'struktur' ? 'text-[#008947] border-[#008947]' : 'text-gray-400 border-transparent'" class="font-heading text-2xl border-b-2 transition-all pb-2">Pimpinan</button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-10 pb-40">
+        
+        <div x-show="activeTab === 'sejarah'" x-transition class="grid lg:grid-cols-2 gap-20 items-start">
+            <div class="sticky-header">
+                <p class="text-2xl text-gray-600 leading-relaxed italic">
+                    "Berdiri sejak 1943, SMP Muhammadiyah 2 Yogyakarta terus berevolusi menjadi mercusuar pendidikan di jantung kota budaya."
+                </p>
+                <div class="mt-10 flex items-center gap-6">
+                    <div class="text-5xl font-black text-[#008947]">80+</div>
+                    <div class="text-xs font-bold uppercase tracking-widest text-gray-400 leading-tight">Tahun <br> Dedikasi</div>
+                </div>
+            </div>
+            <div class="space-y-12 text-gray-500 leading-relaxed">
+                <p>SMP Muhammadiyah 2 Yogyakarta, atau akrab disapa Muchild, memiliki sejarah panjang dalam dunia pendidikan Indonesia. Sebagai salah satu sekolah Muhammadiyah tertua di Yogyakarta, kami konsisten menjaga nilai-nilai Kemuhammadiyahan sambil merangkul modernitas.</p>
+                <div class="bg-gray-100 aspect-video rounded-3xl overflow-hidden shadow-inner">
+                    <img src="https://images.unsplash.com/photo-1519750783826-e2420f4d687f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale">
+                </div>
+                <p>Perjalanan kami adalah perjalanan inovasi. Dari kapur tulis hingga papan tulis pintar, dari buku fisik hingga ekosistem Arena AI, Muchild tidak pernah berhenti bergerak maju untuk memberikan yang terbaik bagi generasi bangsa.</p>
+            </div>
+        </div>
+
+        <div x-show="activeTab === 'visi'" x-transition class="space-y-24">
+            <div class="bg-[#008947] text-white p-20 rounded-[3rem] shadow-2xl relative overflow-hidden group">
+                <i data-lucide="quote" class="absolute top-10 right-10 w-40 h-40 opacity-10"></i>
+                <h4 class="font-bold tracking-[0.4em] uppercase text-xs mb-10 text-emerald-200">The Vision</h4>
+                <h2 class="font-heading text-4xl md:text-6xl leading-tight">
+                    "Terwujudnya sekolah yang unggul dalam prestasi, berkarakter Islami, dan berwawasan lingkungan."
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <template x-for="(misi, index) in ['Mengembangkan pembelajaran aktif & inovatif', 'Menanamkan nilai Al-Islam dan Kemuhammadiyahan', 'Meningkatkan kesadaran lingkungan digital & sosial']">
+                    <div class="card-profile p-8 border border-gray-100 rounded-[2rem] hover:shadow-xl transition group">
+                        <span class="text-gray-200 font-black text-5xl mb-6 block" x-text="'0' + (index + 1)"></span>
+                        <p class="font-bold text-gray-700 leading-snug" x-text="misi"></p>
+                        <div class="line-growth mt-6"></div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <div x-show="activeTab === 'struktur'" x-transition>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center group">
+                    <div class="aspect-[3/4] bg-gray-100 rounded-[2.5rem] mb-6 overflow-hidden border-4 border-white shadow-lg group-hover:border-[#008947] transition-all">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-heading text-2xl">Kepala Sekolah</h4>
+                    <p class="text-[#008947] font-bold text-xs uppercase tracking-widest mt-1">Nama Kepala Sekolah, S.Pd</p>
+                </div>
+                </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white py-20 px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+            <div class="max-w-sm">
+                <h2 class="font-heading text-4xl mb-6 leading-none">Unggul dalam <br> <span class="text-[#008947]">Prestasi.</span></h2>
+                <p class="text-gray-400 text-sm">Jl. Kapas No.7, Semaki, Kec. Umbulharjo, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55166</p>
+            </div>
+            <div class="grid grid-cols-2 gap-20 font-bold text-xs uppercase tracking-[0.2em]">
+                <div class="flex flex-col gap-4">
+                    <span class="text-[#008947]">Kontak</span>
+                    <a href="#">(0274) 564301</a>
+                    <a href="#">Email Kami</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <span class="text-[#008947]">Media</span>
+                    <a href="#">Instagram</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

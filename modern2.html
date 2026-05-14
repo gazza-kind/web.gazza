@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajahi Muchild | SMP Muhammadiyah 2 Yogyakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fafafa; color: #1a1a1a; }
+        
+        .section-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #008947; transition: all 0.3s; }
+        .section-dot.active { background: #008947; height: 32px; border-radius: 20px; }
+        
+        .card-parallax:hover img { transform: scale(1.1); }
+        .muchild-gradient { background: linear-gradient(135deg, #008947 0%, #005c30 100%); }
+    </style>
+</head>
+<body x-data="{ section: 1 }">
+
+    <div class="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4 items-center">
+        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] rotate-90 mb-8">Scroll</span>
+        <button @click="section = 1" :class="section === 1 ? 'active' : ''" class="section-dot"></button>
+        <button @click="section = 2" :class="section === 2 ? 'active' : ''" class="section-dot"></button>
+        <button @click="section = 3" :class="section === 3 ? 'active' : ''" class="section-dot"></button>
+    </div>
+
+    <nav class="fixed w-full z-40 px-10 py-6 flex justify-between items-center pointer-events-none">
+        <a href="modern.html" class="pointer-events-auto flex items-center gap-2 group">
+            <div class="p-2 bg-white rounded-full shadow-lg group-hover:bg-[#008947] group-hover:text-white transition">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </div>
+            <span class="font-bold text-sm uppercase tracking-widest">Kembali</span>
+        </a>
+        <div class="hidden md:flex gap-10 pointer-events-auto font-bold text-[11px] uppercase tracking-widest">
+            <span :class="section === 1 ? 'text-[#008947]' : 'text-gray-400'">01 Spiritual</span>
+            <span :class="section === 2 ? 'text-[#008947]' : 'text-gray-400'">02 Digital</span>
+            <span :class="section === 3 ? 'text-[#008947]' : 'text-gray-400'">03 Global</span>
+        </div>
+    </nav>
+
+    <section x-show="section === 1" x-transition.opacity.duration.500ms class="min-h-screen flex items-center px-10 md:px-32">
+        <div class="grid lg:grid-cols-2 gap-20 items-center max-w-7xl mx-auto">
+            <div class="order-2 lg:order-1">
+                <h4 class="text-[#008947] font-bold tracking-[0.3em] uppercase mb-4">Foundation</h4>
+                <h2 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[0.9]">
+                    Karakter Islami <br> Di Jantung <span class="text-gray-300">Pendidikan.</span>
+                </h2>
+                <p class="text-gray-500 text-lg leading-relaxed mb-8">
+                    Di Muchild, kami tidak hanya mencetak siswa pintar, tapi juga generasi berakhlak mulia melalui pembiasaan ibadah dan kajian Ismuba yang interaktif.
+                </p>
+                <div class="flex gap-12">
+                    <div>
+                        <h5 class="text-3xl font-black text-[#008947]">100%</h5>
+                        <p class="text-[10px] font-bold uppercase text-gray-400 tracking-widest">Program Tahfidz</p>
+                    </div>
+                    <div>
+                        <h5 class="text-3xl font-black text-[#008947]">5+</h5>
+                        <p class="text-[10px] font-bold uppercase text-gray-400 tracking-widest">Kegiatan Dakwah</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 relative">
+                <div class="rounded-[4rem] overflow-hidden shadow-2xl card-parallax">
+                    <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&q=80&w=800" class="w-full aspect-[4/5] object-cover transition duration-1000" alt="Ibadah Muchild">
+                </div>
+                <div class="absolute -top-6 -right-6 p-10 muchild-gradient rounded-full text-white font-bold text-center flex flex-col justify-center">
+                    <span class="text-4xl leading-none">A+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section x-show="section === 2" x-transition.opacity.duration.500ms class="min-h-screen flex items-center px-10 md:px-32 bg-[#111] text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+            <div class="w-20 h-20 bg-emerald-500 rounded-3xl rotate-12 flex items-center justify-center mb-10 shadow-[0_0_40px_rgba(16,185,129,0.4)]">
+                <i data-lucide="cpu" class="w-10 h-10 text-white"></i>
+            </div>
+            <h2 class="text-5xl md:text-8xl font-black tracking-[calc(-0.05em)] mb-8">
+                THE <span class="text-emerald-500">ARENA</span> IS HERE.
+            </h2>
+            <p class="max-w-2xl text-gray-400 text-lg mb-12">
+                Digitalisasi Muchild bukan cuma jargon. Kami membawa kurikulum AI ke dalam kelas, memberikan setiap siswa akses untuk bereksperimen dengan teknologi paling mutakhir.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full">
+                <div class="p-8 border border-white/10 rounded-3xl bg-white/5 backdrop-blur">
+                    <i data-lucide="code" class="mx-auto mb-4 text-emerald-400"></i>
+                    <h5 class="font-bold uppercase text-xs">Coding Club</h5>
+                </div>
+                <div class="p-8 border border-white/10 rounded-3xl bg-white/5 backdrop-blur">
+                    <i data-lucide="zap" class="mx-auto mb-4 text-emerald-400"></i>
+                    <h5 class="font-bold uppercase text-xs">AI Research</h5>
+                </div>
+                <div class="p-8 border border-white/10 rounded-3xl bg-white/5 backdrop-blur">
+                    <i data-lucide="camera" class="mx-auto mb-4 text-emerald-400"></i>
+                    <h5 class="font-bold uppercase text-xs">Multimedia</h5>
+                </div>
+                <div class="p-8 border border-white/10 rounded-3xl bg-white/5 backdrop-blur">
+                    <i data-lucide="rocket" class="mx-auto mb-4 text-emerald-400"></i>
+                    <h5 class="font-bold uppercase text-xs">Innovation Lab</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section x-show="section === 3" x-transition.opacity.duration.500ms class="min-h-screen flex items-center px-10 md:px-32">
+        <div class="grid lg:grid-cols-2 gap-20 items-center max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="rounded-3xl bg-gray-200 h-64 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-3xl bg-[#008947] h-64 flex items-center justify-center p-8">
+                    <i data-lucide="globe" class="w-16 h-16 text-white/20 absolute"></i>
+                    <p class="text-white font-bold text-center z-10 uppercase tracking-tighter text-2xl leading-none">Global Partnership</p>
+                </div>
+                <div class="col-span-2 rounded-3xl bg-gray-200 h-48 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div>
+                <h4 class="text-emerald-600 font-bold tracking-[0.3em] uppercase mb-4">Outlook</h4>
+                <h2 class="text-5xl font-extrabold tracking-tighter mb-8 leading-[0.9]">
+                    Wawasan Luas, <br> Aksi <span class="text-[#ffcb05]">Mendunia.</span>
+                </h2>
+                <p class="text-gray-500 mb-10 leading-relaxed">
+                    Siswa Muchild dipersiapkan untuk tantangan global melalui program Bahasa Inggris intensif dan kolaborasi internasional.
+                </p>
+                <button class="bg-[#008947] text-white px-10 py-4 rounded-2xl font-black shadow-xl hover:shadow-emerald-500/20 transition-all active:scale-95">
+                    DAFTAR SEKARANG (PPDB)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
